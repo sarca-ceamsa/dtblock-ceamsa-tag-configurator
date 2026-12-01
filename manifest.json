@@ -3,7 +3,13 @@
   "name": "PlatGDIA CEAMSA Tag Configurator",
   "description": "Interfaz web para seleccionar y configurar los tags OPC UA que usará el sistema. Sirve el archivo Tags.json seleccionado al Collector y demás DTBlocks que lo necesiten.",
   "category": "Configuración",
-  "tags": ["tags", "configurator", "opcua", "ceamsa", "web"],
+  "tags": [
+    "tags",
+    "configurator",
+    "opcua",
+    "ceamsa",
+    "web"
+  ],
   "inputs": [],
   "outputs": [
     {
@@ -18,7 +24,7 @@
       "description": "Interfaz web de configuración de tags"
     }
   ],
-  "image": "sarcaceamsa/platgdia-ceamsa-tag-configurator:latest",
+  "image": "sarcaceamsa/platgdia-ceamsa-tag-configurator:1.0.0",
   "language": "python",
   "env": [],
   "volumes": [

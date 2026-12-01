@@ -1,0 +1,118 @@
+openapi: 3.0.3
+info:
+  title: dtblock-ceamsa-tag-configurator REST API
+  version: 1.0.0
+  description: >
+    Interfaz web y API REST para seleccionar, renombrar y servir los tags OPC UA
+    configurados en Tags.json para el resto de DTBlocks.
+
+servers:
+  - url: http://localhost:9000
+    description: Servicio Tag Configurator
+
+paths:
+  /Tags.json:
+    get:
+      summary: Obtener Tags.json seleccionados
+      responses:
+        "200":
+          description: Mapa clave -> node_id OPC UA.
+
+  /api/tags:
+    get:
+      summary: Listar catálogo completo de tags disponibles
+      parameters:
+        - name: nivel1
+          in: query
+          schema: { type: string }
+        - name: nivel2
+          in: query
+          schema: { type: string }
+        - name: nivel3
+          in: query
+          schema: { type: string }
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Lista de tags filtrados.
+
+  /api/filters:
+    get:
+      summary: Valores únicos de jerarquía (NIVEL1, NIVEL2, NIVEL3)
+      responses:
+        "200":
+          description: Filtros disponibles.
+
+  /api/selected:
+    get:
+      summary: Listar tags seleccionados actualmente
+      responses:
+        "200":
+          description: Objeto JSON con los tags seleccionados.
+
+  /api/select:
+    post:
+      summary: Seleccionar un tag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tag]
+              properties:
+                tag: { type: string }
+                descript: { type: string }
+                name: { type: string }
+      responses:
+        "200":
+          description: Tag añadido a Tags.json.
+
+  /api/deselect:
+    post:
+      summary: Deseleccionar un tag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tag]
+              properties:
+                tag: { type: string }
+      responses:
+        "200":
+          description: Tag eliminado de Tags.json.
+
+  /api/rename:
+    post:
+      summary: Renombrar la clave de un tag seleccionado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [old_name, new_name]
+              properties:
+                old_name: { type: string }
+                new_name: { type: string }
+      responses:
+        "200":
+          description: Tag renombrado.
+
+  /api/clear:
+    post:
+      summary: Borrar selección de tags y limpiar tablas en MariaDB
+      responses:
+        "200":
+          description: Selección reiniciada.
+
+  /api/stats:
+    get:
+      summary: Estadísticas de tags totales y seleccionados
+      responses:
+        "200":
+          description: Contadores de tags.

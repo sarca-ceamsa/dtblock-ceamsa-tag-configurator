@@ -12,7 +12,11 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
 
 COPY src/ .
 
-RUN mkdir -p /app/data
+RUN useradd --create-home --shell /bin/bash appuser && \
+    mkdir -p /app/data && \
+    chown -R appuser:appuser /app
+
+USER appuser
 
 EXPOSE 9000
 
