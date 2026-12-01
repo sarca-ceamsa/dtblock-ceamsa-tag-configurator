@@ -1,6 +1,6 @@
 #!/bin/bash
 # Smoke test: verifica que el contenedor arranca y responde en el puerto 9000
-IMAGE="sarcaceamsa/platgdia-ceamsa-tag-configurator:latest"
+IMAGE="sarcaceamsa/platgdia-ceamsa-tag-configurator:1.0.0"
 CONTAINER="ceamsa-tag-configurator-smoke"
 
 docker run -d --name $CONTAINER -p 9001:9000 $IMAGE
