@@ -164,9 +164,9 @@ def clear_database():
     """Limpia la tabla opcua_data y predicted_data de MariaDB"""
     try:
         conn = pymysql.connect(
-            host=os.getenv("DB_HOST", "mariadb_ph"),
+            host=os.getenv("DB_HOST", "mariadb"),
             user=os.getenv("DB_USER", "ceamsa_user"),
-            password=os.getenv("DB_PASSWORD", "admin"),
+            password=os.getenv("DB_PASSWORD", ""),
             database=os.getenv("DB_NAME", "platgdia_ceamsa"),
             connect_timeout=5
         )
