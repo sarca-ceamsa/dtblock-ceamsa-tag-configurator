@@ -1,0 +1,74 @@
+{
+    "schema_version":  "1.1",
+    "id":  "ceamsa.tag-configurator",
+    "nombre":  "CEAMSA Tag Configurator",
+    "version":  "1.0.1",
+    "socio":  "CEAMSA",
+    "estado":  "en_desarrollo",
+    "descripcion":  "Interfaz web para explorar, seleccionar y publicar el catálogo de variables de proceso (Tags.json) consumido por los colectores y modelos ML de CEAMSA.",
+    "categoria":  "Fuentes de datos",
+    "etiquetas":  [
+                      "tags",
+                      "configurator",
+                      "opcua",
+                      "rest",
+                      "ceamsa"
+                  ],
+    "repositorio":  "docker.io/sarcaceamsa/platgdia-ceamsa-tag-configurator:1.0.1",
+    "configuracion":  [
+                          {
+                              "nombre":  "DB_HOST",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "mariadb",
+                              "obligatoria":  false,
+                              "descripcion":  "Host del servicio MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_USER",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "ceamsa_user",
+                              "obligatoria":  false,
+                              "descripcion":  "Usuario de acceso a MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  false,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña de acceso a MariaDB."
+                          },
+                          {
+                              "nombre":  "DB_NAME",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "platgdia_ceamsa",
+                              "obligatoria":  false,
+                              "descripcion":  "Nombre de la base de datos."
+                          }
+                      ],
+    "interfaces":  [
+                       {
+                           "id":  "I1",
+                           "tipo":  "Salida",
+                           "medio":  "red",
+                           "protocolo":  "HTTP REST",
+                           "puerto":  9000,
+                           "canal":  "GET /Tags.json",
+                           "payload":  {
+                                           "descripcion":  "Listado JSON de tags seleccionados y activos para ingesta e inferencia.",
+                                           "ejemplo":  {
+                                                           "tags":  [
+                                                                        "3_FT385_Caudal_Agua_Dispersion_L_h",
+                                                                        "3_TT075_Temperatura_Agua_Dispersión_Cáscara_ºC"
+                                                                    ]
+                                                       }
+                                       }
+                       }
+                   ],
+    "dependencias":  [
+                         "ceamsa.mariadb"
+                     ],
+    "documentacion":  "README.md",
+    "licencia":  "Propietaria",
+    "contacto":  "acomesana@ceamsa.com"
+}
