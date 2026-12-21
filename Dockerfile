@@ -20,4 +20,6 @@ USER appuser
 
 EXPOSE 9000
 
+HEALTHCHECK --interval=15s --timeout=5s --retries=5 CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:9000/Tags.json')" || exit 1
+
 CMD ["python", "app.py"]
